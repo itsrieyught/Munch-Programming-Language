@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101114">
+    <title>Munch IDE</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Munch IDE home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-name">munch<span class="brand-light">.ide</span></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="runtime-indicator"><span></span> Browser runtime</span>
+          <span class="version-label">MUNCH / 01</span>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Munch programming workspace">
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow">PLAYGROUND</p>
+            <h1>Write. Run. <span>Munch.</span></h1>
+          </div>
+          <p class="heading-note">A tiny language with a big appetite.</p>
+        </div>
+
+        <div class="toolbar" role="toolbar" aria-label="Editor actions">
+          <div class="toolbar-group">
+            <button class="tool-button" id="new-button" type="button" title="Start a new program">
+              <span aria-hidden="true">＋</span> New
+            </button>
+            <button class="tool-button" id="open-button" type="button" title="Open a .mch file">
+              <span aria-hidden="true">↥</span> Open
+            </button>
+            <button class="tool-button" id="save-button" type="button" title="Save changes to your program">
+              <span aria-hidden="true">▣</span> Save
+            </button>
+            <input id="file-input" type="file" accept=".mch,text/plain" hidden>
+          </div>
+
+          <div class="toolbar-group toolbar-right">
+            <label class="sample-label" for="sample-select">EXAMPLES</label>
+            <select id="sample-select" aria-label="Load an example program">
+              <option value="">Choose a sample</option>
+              <option value="example.mch" selected>Hello Munch</option>
+              <option value="full_demo.mch">Full demo</option>
+              <option value="new.mch">Variables</option>
+              <option value="err_lexical.mch">Error: lexical</option>
+              <option value="err_syntax.mch">Error: syntax</option>
+              <option value="err_semantic.mch">Error: semantic</option>
+              <option value="err_runtime.mch">Error: runtime</option>
+            </select>
+            <button class="run-button" id="run-button" type="button">
+              <span aria-hidden="true">▶</span> Run program
+            </button>
+          </div>
+        </div>
+
+        <div class="panels">
+          <section class="panel editor-panel" aria-labelledby="editor-heading">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="file-icon" aria-hidden="true">M</span>
+                <h2 id="editor-heading">Program</h2>
+                <span class="file-extension">.mch</span>
+              </div>
+              <span class="panel-hint">MUNCH SOURCE</span>
+            </div>
+            <div class="editor-wrap">
+              <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+              <textarea id="source-editor" aria-label="Munch source code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+            </div>
+            <div class="panel-footer">
+              <span id="file-status">Ready</span>
+              <span>UTF-8 <i></i> Munch</span>
+            </div>
+          </section>
+
+          <section class="panel output-panel" aria-labelledby="output-heading">
+            <div class="panel-header">
+              <div class="panel-title">
+                <span class="output-icon" aria-hidden="true">›_</span>
+                <h2 id="output-heading">Result</h2>
+              </div>
+              <div class="output-header-actions">
+                <div class="result-tabs" role="tablist" aria-label="Result view">
+                  <button class="result-tab is-active" id="result-tab-output" type="button" role="tab" aria-selected="true" aria-controls="program-output" data-result-mode="output">Output</button>
+                  <button class="result-tab" id="result-tab-flow" type="button" role="tab" aria-selected="false" aria-controls="program-flow" data-result-mode="flow">Flow</button>
+                  <button class="result-tab" id="result-tab-mips" type="button" role="tab" aria-selected="false" aria-controls="program-mips" data-result-mode="mips">MIPS64</button>
+                  <button class="result-tab" id="result-tab-hex" type="button" role="tab" aria-selected="false" aria-controls="program-hex" data-result-mode="hex">Hex</button>
+                  <button class="result-tab" id="result-tab-inspection" type="button" role="tab" aria-selected="false" aria-controls="program-inspection" data-result-mode="inspection">Tokens / Symbols</button>
+                </div>
+                <button class="clear-button" id="clear-output" type="button">Clear</button>
+              </div>
+            </div>
+            <pre id="program-output" role="tabpanel" aria-labelledby="result-tab-output" aria-live="polite">Ready when you are. Run a program to see its output here.</pre>
+            <div id="program-flow" role="tabpanel" aria-labelledby="result-tab-flow" aria-live="polite" hidden>
+              <p class="flow-empty">Run a program to see its statement flow.</p>
+            </div>
+            <pre id="program-mips" role="tabpanel" aria-labelledby="result-tab-mips" aria-live="polite" hidden>Run a valid program to see its MIPS64 translation.</pre>
+            <pre id="program-hex" role="tabpanel" aria-labelledby="result-tab-hex" aria-live="polite" hidden>Run a valid program to see its binary and hex encoding.</pre>
+            <div id="program-inspection" role="tabpanel" aria-labelledby="result-tab-inspection" aria-live="polite" hidden>
+              <p class="flow-empty">Run a program to inspect its tokens and symbols.</p>
+            </div>
+            <div class="panel-footer">
+              <span id="run-status">IDLE</span>
+              <span>LOCAL EXECUTION <i></i> NO SERVER REQUIRED</span>
+            </div>
+          </section>
+        </div>
+
+        <footer class="page-footer">
+          <p><span class="footer-dot"></span> Your code runs in this browser. Nothing is uploaded.</p>
+          <a href="./README.txt" target="_blank" rel="noreferrer">Munch language notes <span aria-hidden="true">↗</span></a>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
