@@ -39,6 +39,7 @@ To deploy on Vercel:
 
 The web IDE is also a static site: serve the project folder with any local web
 server to try it. Its sample programs are loaded from samples/.
+The IDE includes a concise language summary for quick reference.
 
 COMPILER PHASES
   1 Lexical analysis    keywords, identifiers, numbers, text, operators
