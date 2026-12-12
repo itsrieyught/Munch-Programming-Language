@@ -59,6 +59,6 @@ LANGUAGE SUMMARY
 
 TYPE RULES
   int   <- integer expression only
-  char  <- text literal or another char variable
+  char  <- text literal at declaration; text literal or an initialized char variable on assignment
   int / int is integer division (7 / 2 = 3), like C and Java
   A variable must be declared before use and given a value before it is read.
