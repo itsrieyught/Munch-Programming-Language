@@ -60,3 +60,21 @@ test("translates only integer literals in the DADDIU immediate range", () => {
   assert.equal(tooLarge.binaryHex, "");
   assert.match(tooLarge.stderr, /number too big to translate/);
 });
+
+test("uses a fresh register for every print temporary until R31 is exhausted", () => {
+  const declarations = Array.from({ length: 7 }, (_, index) => `bite int v${index + 1}.`);
+  const compileWithPrints = (count) => compileMips([
+    "hungry eat",
+    ...declarations,
+    ...Array.from({ length: count }, () => "burp 1."),
+    "full",
+  ].join("\n"));
+
+  const fits = compileWithPrints(23);
+  assert.equal(fits.exitCode, 0);
+  assert.equal(fits.stderr, "");
+
+  const exceeds = compileWithPrints(24);
+  assert.equal(exceeds.exitCode, 1);
+  assert.match(exceeds.stderr, /exceeded input \(all registers up to R31 are in use\)/);
+});

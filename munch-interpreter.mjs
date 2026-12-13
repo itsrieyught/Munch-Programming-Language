@@ -417,7 +417,9 @@ function createMipsTranslation(statements) {
 
   function register(index) {
     const value = index < 14 ? index : index + 1;
-    if (value > 31) throw new TranslationFault("not enough registers");
+    if (value > 31) {
+      throw new TranslationFault("exceeded input (all registers up to R31 are in use)");
+    }
     return value;
   }
 
@@ -490,10 +492,8 @@ function createMipsTranslation(statements) {
       return target;
     }
 
-    const previousTemporaryCount = temporaryCount;
     const left = valueRegister(value.left);
     const right = valueRegister(value.right);
-    temporaryCount = previousTemporaryCount;
     const target = temporary();
     operation(value.kind, target, left, right);
     return target;
@@ -507,10 +507,8 @@ function createMipsTranslation(statements) {
     } else if (value.kind === "v") {
       operation("+", destination, register(variableIndex(value.name) + 1), 0);
     } else {
-      const previousTemporaryCount = temporaryCount;
       const left = valueRegister(value.left);
       const right = valueRegister(value.right);
-      temporaryCount = previousTemporaryCount;
       operation(value.kind, destination, left, right);
     }
   }
@@ -518,7 +516,7 @@ function createMipsTranslation(statements) {
   for (const statement of statements) {
     if (statement.kind === "d") {
       if (variables.length === 30) {
-        throw new TranslationFault("too many variables to translate (limit is 30)");
+        throw new TranslationFault("exceeded input (all registers up to R31 are in use)");
       }
       variables.push(statement.name);
     }
@@ -526,7 +524,6 @@ function createMipsTranslation(statements) {
   nextTextAddress = variables.length * 8;
 
   for (const statement of statements) {
-    temporaryCount = 0;
     if (statement.kind !== "p") {
       const index = variableIndex(statement.name);
       const destination = register(index + 1);
