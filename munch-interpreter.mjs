@@ -318,13 +318,15 @@ function parseProgram(source) {
   let parser;
   try {
     parser = new Parser(source);
-    return { parser, result: parser.parse() };
+    const result = parser.parse();
+    if (result.exitCode !== 0) result.stdout = "";
+    return { parser, result };
   } catch (error) {
     if (!(error instanceof MunchFault)) throw error;
     return {
       parser,
       result: {
-        stdout: parser ? parser.stdout.join("") : "",
+        stdout: "",
         stderr: (parser ? parser.stderr.join("") : "") + `\nERROR LINE ${error.line}: ${error.message}\n`,
         exitCode: 1,
       },
@@ -342,6 +344,7 @@ export function traceMunch(source) {
 
   for (const statement of parser?.statements ?? []) {
     if (statement.kind === "p") {
+      if (result.exitCode !== 0) continue;
       const output = String(statement.value.value);
       const previous = steps.at(-1);
       if (previous?.kind === "print" && previous.group === statement.group) {
@@ -434,22 +437,12 @@ function createMipsTranslation(statements) {
   }
 
   function loadNumber(target, value) {
-    if (value < 0n || value > 2147483647n) {
+    if (value < 0n || value > 32767n) {
       throw new TranslationFault("number too big to translate");
     }
 
-    if (value <= 32767n) {
-      const immediate = Number(value);
-      emitIType(25, 0, target, immediate, `DADDIU R${target}, R0, #${immediate}`);
-    } else if (value <= 65535n) {
-      const immediate = Number(value);
-      emitIType(13, 0, target, immediate, `ORI R${target}, R0, #${immediate}`);
-    } else {
-      const high = Number(value / 65536n);
-      const low = Number(value % 65536n);
-      emitIType(15, 0, target, high, `LUI R${target}, #${high}`);
-      emitIType(13, target, target, low, `ORI R${target}, R${target}, #${low}`);
-    }
+    const immediate = Number(value);
+    emitIType(25, 0, target, immediate, `DADDIU R${target}, R0, #${immediate}`);
   }
 
   function loadText(target, text) {

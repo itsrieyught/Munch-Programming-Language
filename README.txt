@@ -18,6 +18,10 @@ RUN
   munch program.mch            run the program
   munch                        open the menu (load, run, MIPS64, binary and hex)
 
+Execution buffers burp output while the program is parsed and checked. Output is
+printed only if the whole program completes without errors; on failure, only error
+messages are printed.
+
 IDE
 cd C:\Users\USER\Downloads\Munch_Interpreter
 python .\munch_ide.pyw
@@ -47,6 +51,10 @@ COMPILER PHASES
   3 Semantic analysis   symbol table, declare-before-use, type checking
   4 Translation         MIPS64 with binary and hexadecimal (menu M and B)
   5 Execution           evaluates the program and prints output
+
+The MIPS64 translator loads integer literals using DADDIU only. Literals from
+0 through 32767 can be translated; larger literals report "number too big to
+translate". This is a translation limit, not a limit on Munch program execution.
 
 LANGUAGE SUMMARY
   hungry eat ... full                 program block
